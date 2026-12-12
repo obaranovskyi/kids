@@ -46,3 +46,4 @@ python3 -m http.server 8000
 
 Settings → Pages → Source: *Deploy from a branch* → `main` / `(root)`.
 Сайт буде на `https://obaranovskyi.github.io/kids/`.
+
