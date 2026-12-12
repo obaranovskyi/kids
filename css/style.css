@@ -15,9 +15,16 @@
   background: var(--bg);
 }
 
-* { box-sizing: border-box; }
-body { margin: 0; min-height: 100dvh; }
-#app { max-width: 760px; margin: 0 auto; padding: 16px; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { overscroll-behavior: none; }
+body { margin: 0; min-height: 100dvh; touch-action: manipulation; }
+#app {
+  max-width: 760px; margin: 0 auto; min-height: 100dvh;
+  display: flex; flex-direction: column;
+  padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+}
+button, .card { user-select: none; -webkit-user-select: none; }
 a { color: inherit; }
 
 .top { display: flex; align-items: center; gap: 12px; padding: 8px 0 16px; }
@@ -62,10 +69,10 @@ a { color: inherit; }
 .hidden { display: none !important; }
 
 /* ---------- Study ---------- */
-.study { display: flex; flex-direction: column; align-items: center; gap: 20px; }
-.card { width: 100%; perspective: 1400px; cursor: pointer; }
+.study { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; min-height: 0; }
+.card { width: 100%; flex: 1; max-height: 560px; display: flex; perspective: 1400px; cursor: pointer; }
 .card-inner {
-  position: relative; width: 100%; min-height: min(62dvh, 520px);
+  position: relative; width: 100%; flex: 1; min-height: 300px; max-height: 560px;
   transition: transform 0.5s; transform-style: preserve-3d;
 }
 .card-inner.flipped { transform: rotateY(180deg); }
@@ -76,7 +83,9 @@ a { color: inherit; }
   background: var(--card); box-shadow: var(--shadow);
   backface-visibility: hidden; -webkit-backface-visibility: hidden;
 }
-.face.back { transform: rotateY(180deg); }
+.face.back { transform: rotateY(180deg); pointer-events: none; }
+.flipped .face.back { pointer-events: auto; }
+.flipped .face.front { pointer-events: none; }
 .big-text { font-size: clamp(6rem, 28vw, 13rem); font-weight: 900; line-height: 1; color: var(--accent); }
 .small-text { font-size: 3rem; font-weight: 900; color: var(--accent); }
 
@@ -86,9 +95,12 @@ a { color: inherit; }
   display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 6px;
 }
 .emoji { font-size: clamp(3rem, 14vw, 5.5rem); line-height: 1.1; }
-.word { font-size: clamp(1rem, 4.5vw, 1.5rem); font-weight: 800; }
+.word { font-size: clamp(0.85rem, 4vw, 1.5rem); font-weight: 800; overflow-wrap: anywhere; text-align: center; }
+.picture:active { transform: scale(0.95); }
 mark { background: none; color: var(--accent); }
 
+.show, .grades { min-height: 76px; }
+.show { width: 100%; }
 .grades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 100%; }
 .grade { flex-direction: column; color: #fff; padding: 10px 4px; gap: 2px; }
 .grade small { font-weight: 600; opacity: 0.9; }
@@ -97,8 +109,38 @@ mark { background: none; color: var(--accent); }
 .grade.hard { background: var(--hard); }
 .grade.good { background: var(--good); }
 .grade.easy { background: var(--easy); }
+.grade { transition: transform 0.12s, box-shadow 0.12s; }
+.grade.selected { transform: translateY(-4px) scale(1.04); box-shadow: 0 0 0 4px var(--bg), 0 0 0 7px var(--ink); }
+@media (hover: none) { .grade.selected { transform: none; box-shadow: none; } }
 
 /* ---------- Done ---------- */
 .done { display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 12vh; text-align: center; }
 .done-emoji { font-size: 6rem; }
 .done h2 { margin: 0; font-size: 2.2rem; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 520px) {
+  .top { padding: 4px 0 10px; }
+  .top h1 { font-size: 1.6rem; }
+  .study-title { font-size: 1rem; }
+  .left { font-size: 0.8rem; }
+  .topics { grid-template-columns: 1fr; }
+  .face { padding: 16px 10px; gap: 12px; }
+  .small-text { font-size: 2.4rem; }
+  .pictures { gap: 8px; }
+  .picture { padding: 10px 4px; }
+  .grades { gap: 6px; }
+  .grade { padding: 8px 2px; font-size: 0.9rem; }
+  .grade-emoji { font-size: 1.5rem; }
+}
+
+/* Телефон у горизонтальному положенні */
+@media (max-height: 500px) and (orientation: landscape) {
+  .card-inner { min-height: 200px; }
+  .big-text { font-size: 30vh; }
+  .small-text { font-size: 1.8rem; }
+  .emoji { font-size: 16vh; }
+  .face { flex-direction: row; }
+  .show, .grades { min-height: 56px; }
+  .grade-emoji { display: none; }
+}

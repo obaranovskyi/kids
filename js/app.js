@@ -206,19 +206,33 @@ function renderStudy(topicId, extraNew = 0) {
       ),
     );
 
+    let selected = GRADES.indexOf('good');
+    const select = (i) => {
+      selected = Math.max(0, Math.min(GRADES.length - 1, i));
+      [...grades.children].forEach((b, idx) => b.classList.toggle('selected', idx === selected));
+    };
+
     function flip() {
       if (flipped) return;
       flipped = true;
       inner.classList.add('flipped');
       showBtn.classList.add('hidden');
       grades.classList.remove('hidden');
+      select(selected);
     }
 
     keyHandler = (e) => {
+      if (e.repeat) return;
       if (e.code === 'Space' || e.code === 'Enter') {
         e.preventDefault();
-        flip();
-      } else if (flipped && ['1', '2', '3', '4'].includes(e.key)) {
+        if (flipped) grade(card, GRADES[selected]);
+        else flip();
+      } else if (!flipped) {
+        return;
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        select(selected + (e.key === 'ArrowLeft' ? -1 : 1));
+      } else if (['1', '2', '3', '4'].includes(e.key)) {
         grade(card, GRADES[Number(e.key) - 1]);
       }
     };
