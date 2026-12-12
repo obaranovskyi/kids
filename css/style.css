@@ -1,0 +1,104 @@
+:root {
+  --bg: #fff8ec;
+  --ink: #2b2340;
+  --muted: #7a7090;
+  --card: #ffffff;
+  --accent: #ff7a59;
+  --again: #ff6b6b;
+  --hard: #ffb84d;
+  --good: #4cc38a;
+  --easy: #4d9de0;
+  --radius: 24px;
+  --shadow: 0 10px 30px rgba(43, 35, 64, 0.12);
+  font-family: 'Nunito', ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; }
+#app { max-width: 760px; margin: 0 auto; padding: 16px; }
+a { color: inherit; }
+
+.top { display: flex; align-items: center; gap: 12px; padding: 8px 0 16px; }
+.top h1 { margin: 0; font-size: 2rem; }
+.study-top { justify-content: space-between; }
+.back { text-decoration: none; font-weight: 700; }
+.study-title { font-weight: 800; font-size: 1.2rem; }
+.left { color: var(--muted); font-size: 0.95rem; }
+
+/* ---------- Home ---------- */
+.topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.topic {
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 20px; border-radius: var(--radius);
+  background: var(--card); box-shadow: var(--shadow);
+  text-decoration: none; transition: transform 0.15s;
+}
+.topic:hover { transform: translateY(-3px); }
+.topic-icon { font-size: 3rem; }
+.topic-title { font-size: 1.4rem; font-weight: 800; }
+.topic-desc { color: var(--muted); }
+.topic-stats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.badge { padding: 3px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; color: #fff; }
+.badge.new { background: var(--easy); }
+.badge.due { background: var(--accent); }
+.badge.done { background: var(--good); }
+
+.settings { margin-top: 32px; color: var(--muted); }
+.settings summary { cursor: pointer; font-weight: 700; }
+.settings label { display: block; margin: 12px 0; }
+.settings input { width: 70px; padding: 4px 8px; font: inherit; border-radius: 8px; border: 1px solid #ccc; }
+.reset { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  font: inherit; font-weight: 800; border: 0; cursor: pointer;
+  padding: 14px 22px; border-radius: 16px; text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+}
+.btn.primary { background: var(--accent); color: #fff; font-size: 1.2rem; }
+.btn.ghost { background: transparent; border: 2px solid currentColor; color: var(--muted); }
+.hidden { display: none !important; }
+
+/* ---------- Study ---------- */
+.study { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.card { width: 100%; perspective: 1400px; cursor: pointer; }
+.card-inner {
+  position: relative; width: 100%; min-height: min(62dvh, 520px);
+  transition: transform 0.5s; transform-style: preserve-3d;
+}
+.card-inner.flipped { transform: rotateY(180deg); }
+.face {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+  padding: 24px; border-radius: var(--radius);
+  background: var(--card); box-shadow: var(--shadow);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.face.back { transform: rotateY(180deg); }
+.big-text { font-size: clamp(6rem, 28vw, 13rem); font-weight: 900; line-height: 1; color: var(--accent); }
+.small-text { font-size: 3rem; font-weight: 900; color: var(--accent); }
+
+.pictures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; }
+.picture {
+  font: inherit; border: 0; background: var(--bg); border-radius: 18px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 6px;
+}
+.emoji { font-size: clamp(3rem, 14vw, 5.5rem); line-height: 1.1; }
+.word { font-size: clamp(1rem, 4.5vw, 1.5rem); font-weight: 800; }
+mark { background: none; color: var(--accent); }
+
+.grades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 100%; }
+.grade { flex-direction: column; color: #fff; padding: 10px 4px; gap: 2px; }
+.grade small { font-weight: 600; opacity: 0.9; }
+.grade-emoji { font-size: 1.8rem; }
+.grade.again { background: var(--again); }
+.grade.hard { background: var(--hard); }
+.grade.good { background: var(--good); }
+.grade.easy { background: var(--easy); }
+
+/* ---------- Done ---------- */
+.done { display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 12vh; text-align: center; }
+.done-emoji { font-size: 6rem; }
+.done h2 { margin: 0; font-size: 2.2rem; }
